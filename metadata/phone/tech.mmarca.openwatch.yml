@@ -1,0 +1,15 @@
+# Name, summary, description and graphics come from the app's fastlane folder at the release tag.
+# Never set CurrentVersion or CurrentVersionCode: fdroidserver marks every newer version "Beta".
+Categories:
+  - Connectivity
+  - Health Manager
+  - Workout
+License: AGPL-3.0-or-later
+AuthorName: Hale
+AuthorEmail: hello@hale.ngo
+AuthorWebSite: https://hale.ngo/
+WebSite: https://hale.ngo/en/openwatch/
+SourceCode: https://github.com/Hale-MTU/OpenWatch
+IssueTracker: https://github.com/Hale-MTU/OpenWatch/issues
+Changelog: https://github.com/Hale-MTU/OpenWatch/blob/main/CHANGELOG.md
+AllowedAPKSigningKeys: 7463d9c860f00ce90cb9173675a0d5015687710cbfa712a642f033463c42a0ce

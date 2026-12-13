@@ -1,0 +1,12 @@
+# Not published yet (apps.json: enabled false). Name, summary and description come from fastlane.
+# Never set CurrentVersion or CurrentVersionCode: fdroidserver marks every newer version "Beta".
+Categories:
+  - Connectivity
+  - Health Manager
+License: AGPL-3.0-or-later
+AuthorName: Hale
+AuthorEmail: hello@hale.ngo
+AuthorWebSite: https://hale.ngo/
+WebSite: https://hale.ngo/en/openbridge/
+SourceCode: https://github.com/Hale-MTU/OpenBridge
+IssueTracker: https://github.com/Hale-MTU/OpenBridge/issues

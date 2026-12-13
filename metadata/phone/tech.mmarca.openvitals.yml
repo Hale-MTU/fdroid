@@ -1,0 +1,15 @@
+# Name, summary, description and graphics come from the app's fastlane folder at the release tag.
+# Never set CurrentVersion or CurrentVersionCode: fdroidserver marks every newer version "Beta".
+Categories:
+  - Health Manager
+  - Mental Health
+  - Workout
+License: AGPL-3.0-or-later
+AuthorName: Hale
+AuthorEmail: hello@hale.ngo
+AuthorWebSite: https://hale.ngo/
+WebSite: https://hale.ngo/en/openvitals/
+SourceCode: https://github.com/Hale-MTU/OpenVitals
+IssueTracker: https://github.com/Hale-MTU/OpenVitals/issues
+Changelog: https://github.com/Hale-MTU/OpenVitals/blob/main/CHANGELOG.md
+AllowedAPKSigningKeys: 0416c0651543e951ef3b6c1ed9beb13833bff3a2be9ddacf492270712861e05d

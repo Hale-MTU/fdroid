@@ -1,0 +1,80 @@
+{
+  "keep_releases": 3,
+  "repos": {
+    "stable": {
+      "form": "phone",
+      "channel": "stable",
+      "url": "https://hale.ngo/fdroid/repo",
+      "path": "repo"
+    },
+    "wear": {
+      "form": "wear",
+      "channel": "stable",
+      "url": "https://hale.ngo/fdroid/wear/repo",
+      "path": "wear/repo"
+    },
+    "nightly": {
+      "form": "phone",
+      "channel": "nightly",
+      "url": "https://hale.ngo/fdroid/nightly/repo",
+      "path": "nightly/repo"
+    },
+    "nightly-wear": {
+      "form": "wear",
+      "channel": "nightly",
+      "url": "https://hale.ngo/fdroid/nightly/wear/repo",
+      "path": "nightly/wear/repo"
+    }
+  },
+  "apps": [
+    {
+      "id": "tech.mmarca.openvitals",
+      "name": "OpenVitals",
+      "form": "phone",
+      "source": "Hale-MTU/OpenVitals",
+      "release_asset": "OpenVitals-{tag}.apk",
+      "nightly_asset": "OpenVitals-nightly.apk",
+      "marker": "OpenVitals-Version-Code",
+      "code_offset": 0,
+      "signer": "0416c0651543e951ef3b6c1ed9beb13833bff3a2be9ddacf492270712861e05d",
+      "enabled": true
+    },
+    {
+      "id": "tech.mmarca.openwatch",
+      "name": "OpenWatch",
+      "form": "phone",
+      "source": "Hale-MTU/OpenWatch",
+      "release_asset": "OpenWatch-{tag}.apk",
+      "nightly_asset": "OpenWatch-nightly.apk",
+      "marker": "OpenWatch-Version-Code",
+      "code_offset": 0,
+      "signer": "7463d9c860f00ce90cb9173675a0d5015687710cbfa712a642f033463c42a0ce",
+      "enabled": true
+    },
+    {
+      "id": "tech.mmarca.openwatch",
+      "name": "OpenWatch",
+      "form": "wear",
+      "source": "Hale-MTU/OpenWatch",
+      "release_asset": "OpenWatch-wear-{tag}.apk",
+      "nightly_asset": "OpenWatch-wear-nightly.apk",
+      "marker": "OpenWatch-Version-Code",
+      "code_offset": 2000000000,
+      "signer": "7463d9c860f00ce90cb9173675a0d5015687710cbfa712a642f033463c42a0ce",
+      "enabled": true
+    },
+    {
+      "id": "tech.mmarca.openvitals.bridge",
+      "name": "OpenBridge",
+      "form": "phone",
+      "source": "Hale-MTU/OpenBridge",
+      "release_asset": "OpenBridge-{tag}.apk",
+      "nightly_asset": "OpenBridge-nightly.apk",
+      "marker": "OpenBridge-Version-Code",
+      "code_offset": 0,
+      "signer": null,
+      "enabled": false,
+      "note": "Enabled once OpenBridge's release pipeline has published a release: confirm the asset names, the marker and the signer then."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+name: publish
+
+# Builds Hale's four F-Droid repositories from the apps' GitHub releases and deploys them to
+# https://hale.ngo/fdroid/. Every hour it checks for a new release or nightly and builds only
+# when something changed (state/published.json), on a push, or when run by hand with force.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Build and deploy even if nothing changed
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths-ignore:
+      - "state/**"
+
+permissions: {}
+
+concurrency:
+  group: fdroid-publish
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHON_VERSION: "3.14"
+  ANDROID_BUILD_TOOLS: 37.0.0
+
+jobs:
+  plan:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
+        run: python3 -I scripts/plan.py
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    # The repositories' signing keys live in this environment, which only main may use.
+    environment: fdroid-signing
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Tools
+        run: |
+          java_home="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
+          if [ -z "$java_home" ] || [ ! -x "$java_home/bin/jarsigner" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-17-jdk-headless
+            java_home="$(dirname "$(dirname "$(readlink -f "$(command -v jarsigner)")")")"
+          fi
+          echo "$java_home/bin" >> "$GITHUB_PATH"
+          build_tools="$ANDROID_HOME/build-tools/$ANDROID_BUILD_TOOLS"
+          if [ ! -x "$build_tools/apksigner" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$ANDROID_BUILD_TOOLS" > /dev/null
+          fi
+          echo "$build_tools" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q --require-hashes --no-deps -r requirements.lock
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Versions
+        run: |
+          python3 --version; fdroid --version; apksigner --version; aapt2 version; java -version 2>&1 | head -1
+      - name: Build, check and assemble
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: scripts/build.sh _site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: published-state
+          path: build/published.json
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Records what was deployed, so the next hourly run can skip. The commit is also what keeps
+  # GitHub from switching the schedule off after 60 days without activity in the repository.
+  record:
+    needs: deploy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: published-state
+          path: build
+      - run: |
+          mkdir -p state
+          cp build/published.json state/published.json
+          if git diff --quiet -- state/published.json && git ls-files --error-unmatch state/published.json >/dev/null 2>&1; then
+            echo "State unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/published.json
+          git commit -q -m "state: published $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:main

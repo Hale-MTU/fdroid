@@ -1,0 +1,14 @@
+# Hale apps (nightly): https://hale.ngo/fdroid/nightly/repo (phones).
+repo_url: https://hale.ngo/fdroid/nightly/repo
+repo_name: Hale apps (nightly)
+repo_description: >-
+  Nightly builds of Hale's apps for Android phones, built from main ahead of the releases
+  and signed with the same keys. Once a nightly is installed, the stable version comes back
+  only with the next release. More at https://hale.ngo/fdroid/
+repo_icon: icon.png
+archive_older: 0
+make_current_version_link: false
+repo_keyalias: hale-apps-nightly
+keystore: {env: FDROID_KEYSTORE}
+keystorepass: {env: FDROID_KEYSTORE_PASS}
+keypass: {env: FDROID_KEYSTORE_PASS}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hale apps for F-Droid</title>
+<meta name="description" content="F-Droid repositories with Hale's apps for Android phones and Wear OS watches: OpenVitals, OpenWatch and OpenBridge.">
+<link rel="icon" href="repo/icons/icon.png">
+<style>
+  :root { --bg: #fbfaf7; --fg: #1d2421; --muted: #5d6762; --card: #ffffff; --line: #dfe3de; --accent: #0f766e; --warn-bg: #fff4e5; --warn-line: #e2a04a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141917; --fg: #e8ece9; --muted: #a3ada8; --card: #1c2320; --line: #2e3833; --accent: #5ec4b8; --warn-bg: #2d2416; --warn-line: #b7802f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .75rem; }
+  h2 { font-size: 1.3rem; margin: 2.5rem 0 .75rem; }
+  h3 { font-size: 1.05rem; margin: 0 0 .35rem; }
+  p { margin: .5rem 0; }
+  a { color: var(--accent); }
+  .lede { color: var(--muted); font-size: 1.05rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; margin: 1rem 0; }
+  .apps { color: var(--muted); font-size: .95rem; }
+  dl { margin: .75rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; min-width: 0; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88rem; overflow-wrap: anywhere; }
+  .fp { letter-spacing: .02em; }
+  .button { display: inline-block; margin-top: .8rem; padding: .45rem .9rem; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: .9rem 1.1rem; margin: 1rem 0; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; overflow-x: auto; margin: .5rem 0; }
+  ul { padding-left: 1.2rem; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Hale apps for F-Droid</h1>
+<p class="lede">Hale's apps as F-Droid repositories: the same signed APKs as on their GitHub releases, added within an hour of each release. Add a repository once in your app store, and it offers every update.</p>
+
+<h2 id="phones">On a phone</h2>
+
+<div class="card" id="stable">
+  <h3>Hale apps</h3>
+  <p class="apps">@APPS_STABLE@</p>
+  <dl>
+    <dt>Address</dt><dd><code>https://hale.ngo/fdroid/repo</code></dd>
+    <dt>Fingerprint</dt><dd><code class="fp">@FPG_STABLE@</code></dd>
+  </dl>
+  <a class="button" href="fdroidrepos://hale.ngo/fdroid/repo?fingerprint=@FP_STABLE@">Add to F-Droid</a>
+  <p>Or, in F-Droid, Droid-ify, Neo Store or another F-Droid client: Settings, Repositories, add, and paste the address. Check that the fingerprint matches the one above.</p>
+</div>
+
+<div class="card" id="nightly">
+  <h3>Hale apps (nightly)</h3>
+  <p class="apps">@APPS_NIGHTLY@</p>
+  <p>Built every night from the newest code, ahead of the releases. For testing new features before they ship.</p>
+  <dl>
+    <dt>Address</dt><dd><code>https://hale.ngo/fdroid/nightly/repo</code></dd>
+    <dt>Fingerprint</dt><dd><code class="fp">@FPG_NIGHTLY@</code></dd>
+  </dl>
+  <a class="button" href="fdroidrepos://hale.ngo/fdroid/nightly/repo?fingerprint=@FP_NIGHTLY@">Add to F-Droid</a>
+</div>
+
+<h2 id="watches">On a Wear OS watch</h2>
+
+<div class="warn">
+  <strong>Watches only.</strong> Never add a watch repository in an app store on your phone. The OpenWatch watch app shares its package with the OpenWatch phone app and has a higher version number, so a phone store that ignores the watch requirement would offer it as an update and replace the phone app.
+</div>
+
+<p>These repositories are for <a href="https://github.com/datend3nker/OpenWrist">OpenWrist</a>, an F-Droid client that runs on the watch, or any other F-Droid client for Wear OS. OpenWrist itself is installed once over adb; from then on it installs and updates the watch apps on its own.</p>
+
+<div class="card" id="wear">
+  <h3>Hale apps for watches</h3>
+  <p class="apps">@APPS_WEAR@</p>
+  <dl>
+    <dt>Address</dt><dd><code>https://hale.ngo/fdroid/wear/repo</code></dd>
+    <dt>Fingerprint</dt><dd><code class="fp">@FPG_WEAR@</code></dd>
+  </dl>
+  <p>In OpenWrist, add a repository and type the address, then check that the fingerprint it shows matches. Or, from a computer connected to the watch over adb:</p>
+  <pre><code>adb shell am start -a android.intent.action.VIEW -d 'fdroidrepos://hale.ngo/fdroid/wear/repo?fingerprint=@FP_WEAR@'</code></pre>
+</div>
+
+<div class="card" id="nightly-wear">
+  <h3>Hale apps for watches (nightly)</h3>
+  <p class="apps">@APPS_NIGHTLY_WEAR@</p>
+  <dl>
+    <dt>Address</dt><dd><code>https://hale.ngo/fdroid/nightly/wear/repo</code></dd>
+    <dt>Fingerprint</dt><dd><code class="fp">@FPG_NIGHTLY_WEAR@</code></dd>
+  </dl>
+  <pre><code>adb shell am start -a android.intent.action.VIEW -d 'fdroidrepos://hale.ngo/fdroid/nightly/wear/repo?fingerprint=@FP_NIGHTLY_WEAR@'</code></pre>
+</div>
+
+<h2 id="switching">Switching between sources</h2>
+<p>Android updates an app only with one signed by the same key, and never to a lower version without uninstalling it first.</p>
+<ul>
+  <li><strong>These repositories, the GitHub releases and f-droid.org</strong> carry the same signed apps, so an app installed from one is updated from any of the others.</li>
+  <li><strong>Google Play</strong> signs the apps with its own key. An app installed from Play is not updated from here, and switching means uninstalling it first. Back up OpenVitals (Settings, Backup) before you do.</li>
+  <li><strong>Nightly and stable</strong> are the same apps. You can move to a nightly at any time; you come back to stable with the next release, whose version is higher than every nightly before it.</li>
+</ul>
+
+<footer>
+  <p>Built from <a href="https://github.com/Hale-MTU/fdroid">Hale-MTU/fdroid</a>, which checks every APK's checksum and signature against the app's GitHub release before it goes in. Last built @UPDATED@.</p>
+  <p><a href="https://hale.ngo/">Hale MTÜ</a> · <a href="https://hale.ngo/docs/">Documentation</a></p>
+</footer>
+</main>
+</body>
+</html>

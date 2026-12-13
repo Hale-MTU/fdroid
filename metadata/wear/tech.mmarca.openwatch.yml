@@ -1,0 +1,22 @@
+# The watch app: English texts here, since the fastlane texts describe the phone app.
+# Only the icon comes from fastlane. Never set CurrentVersion or CurrentVersionCode.
+Categories:
+  - Connectivity
+  - Health Manager
+  - Workout
+License: AGPL-3.0-or-later
+AuthorName: Hale
+AuthorEmail: hello@hale.ngo
+AuthorWebSite: https://hale.ngo/
+WebSite: https://hale.ngo/en/openwatch/
+SourceCode: https://github.com/Hale-MTU/OpenWatch
+IssueTracker: https://github.com/Hale-MTU/OpenWatch/issues
+Changelog: https://github.com/Hale-MTU/OpenWatch/blob/main/CHANGELOG.md
+Name: OpenWatch
+Summary: The OpenWatch app for Wear OS watches
+Description: |-
+  <p>The OpenWatch app for Wear OS watches. It records heart rate, steps and floors all day, the night's sleep, and workouts with their route, and hands them over Bluetooth to the OpenWatch phone app, which writes them to Health Connect. It needs no account and has no internet permission.</p>
+  <p>It works with the OpenWatch phone app, from Google Play, F-Droid, GitHub or the Hale apps repository. Wear OS 3 or newer.</p>
+  <p>A watch app installed from Google Play is signed by Google and is not updated from here: Android only updates an app with one signed by the same key.</p>
+  <p>For general wellness only; not a medical device.</p>
+AllowedAPKSigningKeys: 7463d9c860f00ce90cb9173675a0d5015687710cbfa712a642f033463c42a0ce
