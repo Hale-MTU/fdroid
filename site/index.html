@@ -28,6 +28,12 @@
   code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88rem; overflow-wrap: anywhere; }
   .fp { letter-spacing: .02em; }
   .button { display: inline-block; margin-top: .8rem; padding: .45rem .9rem; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
+  .with-qr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: start; }
+  .qr { margin: 0; width: 10.5rem; text-align: center; }
+  .qr svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .qr figcaption { color: var(--muted); font-size: .85rem; line-height: 1.35; margin-top: .4rem; }
+  /* On a phone the button does it; a phone cannot scan its own screen. */
+  @media (max-width: 38rem) { .with-qr { display: block; } .qr { display: none; } }
   .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: .9rem 1.1rem; margin: 1rem 0; }
   pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; overflow-x: auto; margin: .5rem 0; }
   ul { padding-left: 1.2rem; }
@@ -41,7 +47,8 @@
 
 <h2 id="phones">On a phone</h2>
 
-<div class="card" id="stable">
+<div class="card with-qr" id="stable">
+  <div>
   <h3>Hale apps</h3>
   <p class="apps">@APPS_STABLE@</p>
   <dl>
@@ -50,9 +57,12 @@
   </dl>
   <a class="button" href="fdroidrepos://hale.ngo/fdroid/repo?fingerprint=@FP_STABLE@">Add to F-Droid</a>
   <p>Or, in F-Droid, Droid-ify, Neo Store or another F-Droid client: Settings, Repositories, add, and paste the address. Check that the fingerprint matches the one above.</p>
+  </div>
+  <figure class="qr">@QR_STABLE@<figcaption>Scan with your phone to add it</figcaption></figure>
 </div>
 
-<div class="card" id="nightly">
+<div class="card with-qr" id="nightly">
+  <div>
   <h3>Hale apps (nightly)</h3>
   <p class="apps">@APPS_NIGHTLY@</p>
   <p>Built every night from the newest code, ahead of the releases. For testing new features before they ship.</p>
@@ -61,12 +71,14 @@
     <dt>Fingerprint</dt><dd><code class="fp">@FPG_NIGHTLY@</code></dd>
   </dl>
   <a class="button" href="fdroidrepos://hale.ngo/fdroid/nightly/repo?fingerprint=@FP_NIGHTLY@">Add to F-Droid</a>
+  </div>
+  <figure class="qr">@QR_NIGHTLY@<figcaption>Scan with your phone to add it</figcaption></figure>
 </div>
 
 <h2 id="watches">On a Wear OS watch</h2>
 
 <div class="warn">
-  <strong>Watches only.</strong> Never add a watch repository in an app store on your phone. The OpenWatch watch app shares its package with the OpenWatch phone app and has a higher version number, so a phone store that ignores the watch requirement would offer it as an update and replace the phone app.
+  <strong>Watches only.</strong> Never add a watch repository in an app store on your phone. The OpenWatch watch app shares its package with the OpenWatch phone app and has a higher version number, so a phone store that ignores the watch requirement would offer it as an update and replace the phone app. That is also why these repositories have no QR code: only a phone could scan it.
 </div>
 
 <p>These repositories are for <a href="https://github.com/datend3nker/OpenWrist">OpenWrist</a>, an F-Droid client that runs on the watch, or any other F-Droid client for Wear OS. OpenWrist itself is installed once over adb; from then on it installs and updates the watch apps on its own.</p>

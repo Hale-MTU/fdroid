@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@NAME@ - an F-Droid repository</title>
+<meta name="description" content="@NAME@: an F-Droid repository with Hale's apps. Add it to F-Droid to install and update them.">
+<link rel="canonical" href="@LANDING@">
+<link rel="icon" href="icons/icon.png">
+<style>
+  :root { --bg: #fbfaf7; --fg: #1d2421; --muted: #5d6762; --card: #ffffff; --line: #dfe3de; --accent: #0f766e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141917; --fg: #e8ece9; --muted: #a3ada8; --card: #1c2320; --line: #2e3833; --accent: #5ec4b8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .5rem; }
+  p { margin: .6rem 0; }
+  a { color: var(--accent); }
+  .button { display: block; margin: 1.2rem 0; padding: .75rem 1rem; border-radius: 10px; background: var(--accent); color: var(--bg); text-align: center; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; min-width: 0; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88rem; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>@NAME@</h1>
+<p>An F-Droid repository with Hale's apps. Add it once to F-Droid, or another F-Droid client, and it installs the apps and offers every update.</p>
+<a class="button" href="@ADD_LINK@">Add to F-Droid</a>
+<div class="card">
+  <dl>
+    <dt>Address</dt><dd><code>@ADDRESS@</code></dd>
+    <dt>Fingerprint</dt><dd><code>@FPG@</code></dd>
+  </dl>
+</div>
+<p class="muted">Before you add it, check that your app store shows the same fingerprint. No F-Droid client yet? Get one at <a href="https://f-droid.org/">f-droid.org</a>. More about these repositories: <a href="@LANDING@">hale.ngo/fdroid</a>.</p>
+</main>
+</body>
+</html>

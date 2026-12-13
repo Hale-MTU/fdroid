@@ -10,10 +10,17 @@ same signed APKs as the apps' GitHub releases, picked up within an hour of a rel
 | Hale apps (nightly) | `https://hale.ngo/fdroid/nightly/repo` | phones: the nightly builds |
 | Hale apps for watches (nightly) | `https://hale.ngo/fdroid/nightly/wear/repo` | Wear OS watches: the nightly watch app |
 
-The fingerprints are in [`fingerprints.json`](fingerprints.json) and on the landing page. Add a
-watch repository only on a watch (in OpenWrist): the OpenWatch watch app shares its package with
-the phone app and has the higher version code, so a phone store that ignores the watch feature
-would replace the phone app with it.
+The fingerprints are in [`fingerprints.json`](fingerprints.json) and on the landing page, which
+also has a QR code for each phone repository (its address with the fingerprint, as fdroidserver
+writes it). Add a watch repository only on a watch (in OpenWrist): the OpenWatch watch app shares
+its package with the phone app and has the higher version code, so a phone store that ignores the
+watch feature would replace the phone app with it. That is why a watch repository has no QR code:
+a watch has no camera, so only a phone could scan it.
+
+Each phone repository's own folder (`/fdroid/repo/`) has a page with the add button, for a phone
+whose camera opened the QR code's address in the browser. It shows the fingerprint from
+`fingerprints.json`, never one from the address it was opened with. A watch repository's folder
+sends the browser to the landing page.
 
 ## How it works
 

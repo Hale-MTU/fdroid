@@ -1,1 +1,3 @@
 fdroidserver==2.4.6
+# assemble_site.py draws the landing page QR codes with it (also an fdroidserver dependency).
+qrcode==8.2
