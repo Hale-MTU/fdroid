@@ -72,9 +72,8 @@
       "nightly_asset": "OpenBridge-nightly.apk",
       "marker": "OpenBridge-Version-Code",
       "code_offset": 0,
-      "signer": null,
-      "enabled": false,
-      "note": "Enabled once OpenBridge's release pipeline has published a release: confirm the asset names, the marker and the signer then."
+      "signer": "00f986834f2fdf050a90b5db518ab50d465a39bfd90899fdb35e083f6ad22340",
+      "enabled": true
     }
   ]
 }

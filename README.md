@@ -5,7 +5,7 @@ same signed APKs as the apps' GitHub releases, picked up within an hour of a rel
 
 | Repository | Address | For |
 |---|---|---|
-| Hale apps | `https://hale.ngo/fdroid/repo` | phones: OpenVitals, OpenWatch (and OpenBridge once released), the newest 3 releases each |
+| Hale apps | `https://hale.ngo/fdroid/repo` | phones: OpenVitals, OpenWatch and OpenBridge, the newest 3 releases each |
 | Hale apps for watches | `https://hale.ngo/fdroid/wear/repo` | Wear OS watches: the OpenWatch watch app, the newest 3 releases |
 | Hale apps (nightly) | `https://hale.ngo/fdroid/nightly/repo` | phones: the nightly builds |
 | Hale apps for watches (nightly) | `https://hale.ngo/fdroid/nightly/wear/repo` | Wear OS watches: the nightly watch app |
@@ -50,7 +50,10 @@ app's texts are in `metadata/wear/`.
 
 An entry in `apps.json` (its asset names, the `<Name>-Version-Code` marker its release notes end
 with, the SHA-256 of its signing certificate from `apksigner verify --print-certs`) and a
-`metadata/<form>/<package>.yml`. OpenBridge is listed and switched off until its first release.
+`metadata/<form>/<package>.yml`. Files an app's fastlane folder lacks can sit in
+`metadata/<form>/<package>/<locale>/`, laid out like fastlane; the app's own files win. OpenBridge's
+icon is there, since its releases up to 0.2.0 carry none, and `check_index.py` fails an app without
+one.
 
 ## The signing keys
 

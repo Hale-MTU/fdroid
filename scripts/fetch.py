@@ -4,7 +4,8 @@ For each repository in repos/<name>/ it writes, from scratch:
   repo/<apk>                 the checked APK, its mtime set to the release date
   icon.png                   the repository icon, which fdroid update copies into repo/icons/
   metadata/<id>.yml          from metadata/<form>/<id>.yml
-  metadata/<id>/<locale>/    the app's fastlane texts and graphics (phone) or its icon (watch)
+  metadata/<id>/<locale>/    the app's fastlane texts and graphics (phone) or its icon (watch),
+                             over metadata/<form>/<id>/ when that folder exists
 
 A check that fails on a stable build stops the run. On a nightly build the app is left out of
 that nightly repository with a warning, so a broken nightly never holds back a release.
@@ -98,8 +99,12 @@ def fastlane_checkout(source: str, ref: str) -> Path:
 def copy_metadata(repo_dir: Path, item: dict, ref: str) -> None:
     template = ROOT / "metadata" / item["form"] / f"{item['app_id']}.yml"
     shutil.copyfile(template, repo_dir / "metadata" / f"{item['app_id']}.yml")
-    fastlane = fastlane_checkout(item["source"], ref)
     target = repo_dir / "metadata" / item["app_id"]
+    # Fastlane-shaped files a release lacks (OpenBridge 0.2.0 has no store icon); the app's own win.
+    fallback = ROOT / "metadata" / item["form"] / item["app_id"]
+    if fallback.is_dir():
+        shutil.copytree(fallback, target, dirs_exist_ok=True)
+    fastlane = fastlane_checkout(item["source"], ref)
     for locale_dir in sorted(path for path in fastlane.iterdir() if path.is_dir()):
         locale = locale_dir.name
         if item["form"] == "wear":

@@ -1,4 +1,5 @@
-# Not published yet (apps.json: enabled false). Name, summary and description come from fastlane.
+# Name, summary and description come from the app's fastlane folder at the release tag; its icon
+# from tech.mmarca.openvitals.bridge/ here until a release carries its own (0.2.0 does not).
 # Never set CurrentVersion or CurrentVersionCode: fdroidserver marks every newer version "Beta".
 Categories:
   - Connectivity
@@ -10,3 +11,5 @@ AuthorWebSite: https://hale.ngo/
 WebSite: https://hale.ngo/en/openbridge/
 SourceCode: https://github.com/Hale-MTU/OpenBridge
 IssueTracker: https://github.com/Hale-MTU/OpenBridge/issues
+Changelog: https://github.com/Hale-MTU/OpenBridge/blob/main/CHANGELOG.md
+AllowedAPKSigningKeys: 00f986834f2fdf050a90b5db518ab50d465a39bfd90899fdb35e083f6ad22340

@@ -2,7 +2,7 @@
 repo_url: https://hale.ngo/fdroid/repo
 repo_name: Hale apps
 repo_description: >-
-  Hale's free apps for Android phones (OpenVitals, OpenWatch and, once released, OpenBridge),
+  Hale's free apps for Android phones (OpenVitals, OpenWatch and OpenBridge),
   the same signed APKs as on their GitHub releases. No account, no ads, no tracking.
   More at https://hale.ngo/fdroid/
 repo_icon: icon.png
