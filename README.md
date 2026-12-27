@@ -78,3 +78,7 @@ scripts/build.sh _site && python3 -m http.server -d _site
 
 `requirements.lock` is `pip-compile --generate-hashes --allow-unsafe --strip-extras` of
 `requirements.in` under Python 3.14.
+
+## License
+
+The scripts and pages of this repository are licensed under the [`GNU Affero General Public License v3.0 or later`](LICENSE). The apps it publishes keep their own licenses.
