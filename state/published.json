@@ -19,11 +19,11 @@
     ],
     "nightly": [
       "32a71f938c69c0d3a99c9ac6a5f11cbb6dc436243fc95c079d4d71e4fa85cc6d",
-      "6baed9680573bcafddba94cb004e3cc5c08d3fa080159fb72ad673fd22173086",
+      "6de06dbcf24786968d5fc420d1d847d59b186f8fc469723b9a01cb702f031ce1",
       "b4acd4755c1d6c6630d2e418ae1edd9cb4fa3077e6ab2c97fbd4aa1381d33e01"
     ],
     "nightly-wear": [
-      "49cdb96377bc5bcbe2cf8d4df37f3b8f7857107d30b571c717e3d3a2363c7856"
+      "7286966253568bff8281297cc7bef23065d806f1ef465944dee570042c74ccc9"
     ]
   }
 }
